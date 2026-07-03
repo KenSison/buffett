@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja" class="h-full bg-slate-950 text-slate-100 selection:bg-teal-500 selection:text-slate-900">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Electricity Simulator Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Firebase Compatibility SDK (resolved dynamically by Firebase Hosting/Emulator) -->
+    <script defer src="/__/firebase/12.15.0/firebase-app-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-auth-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-database-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-firestore-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-functions-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-messaging-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-storage-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-analytics-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-remote-config-compat.js"></script>
+    <script defer src="/__/firebase/12.15.0/firebase-performance-compat.js"></script>
+    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+
+    <!-- Entry module for Vite -->
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="h-full font-sans antialiased overflow-x-hidden">
+    <!-- Background glow effects -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+    <div class="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+
+    <div class="min-h-screen flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+      
+      <!-- Header -->
+      <header class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-teal-500/20">
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight text-white">Electricity Simulator</h1>
+            <p class="text-xs text-slate-400">Power Usage & Cost Optimization Panel</p>
+          </div>
+        </div>
+
+        <!-- Firebase Connection Status Badge -->
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-4 py-2 rounded-full text-xs">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-500"></span>
+          </span>
+          <span id="load" class="text-slate-300 font-medium">Connecting Firebase SDK...</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-8">
+        
+        <!-- Left Panel: Simulator Settings -->
+        <div class="bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl">
+          <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.936 6.936 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            シミュレーター設定
+          </h2>
+          <div class="space-y-6">
+            <!-- Parameter 1 -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">基本電力単価 (円/kWh)</label>
+              <div class="flex items-center gap-4">
+                <input type="range" min="15" max="50" value="27" class="w-full accent-teal-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+                <span class="text-sm font-semibold font-mono bg-slate-800 px-2.5 py-1 rounded text-teal-400 min-w-[50px] text-center">27</span>
+              </div>
+            </div>
+            <!-- Parameter 2 -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">太陽光発電量 (kW)</label>
+              <div class="flex items-center gap-4">
+                <input type="range" min="0" max="10" value="4.5" step="0.5" class="w-full accent-teal-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+                <span class="text-sm font-semibold font-mono bg-slate-800 px-2.5 py-1 rounded text-teal-400 min-w-[50px] text-center">4.5</span>
+              </div>
+            </div>
+            <!-- Toggle Options -->
+            <div class="border-t border-slate-800 pt-4 space-y-3">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-sm text-slate-300">深夜割引プラン適用</span>
+                <input type="checkbox" class="sr-only peer">
+                <div class="relative w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-500 peer-checked:after:bg-slate-950"></div>
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-sm text-slate-300">蓄電池システム連携</span>
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="relative w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-500 peer-checked:after:bg-slate-950"></div>
+              </label>
+            </div>
+            <!-- Action Button -->
+            <button class="w-full bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition duration-300 shadow-lg shadow-teal-500/20 active:scale-[0.98]">
+              シミュレーションを実行
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Panel: Visualization & Charts (Takes 2 cols on lg screens) -->
+        <div class="lg:col-span-2 bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+              </svg>
+              電力使用量グラフ
+            </h2>
+            <span class="text-xs font-semibold px-2.5 py-1 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-full">リアルタイムデータ</span>
+          </div>
+
+          <!-- Chart Area -->
+          <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 min-h-[300px] flex items-center justify-center">
+            <canvas id="myChart"></canvas>
+          </div>
+
+          <!-- Highlight KPI metrics -->
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-slate-800/40 p-4 border border-slate-800 rounded-xl">
+              <span class="block text-slate-400 text-xs font-medium">予測月額電気料金</span>
+              <span class="text-lg sm:text-xl font-bold font-mono text-white mt-1">¥12,450</span>
+            </div>
+            <div class="bg-slate-800/40 p-4 border border-slate-800 rounded-xl">
+              <span class="block text-slate-400 text-xs font-medium">自家消費率</span>
+              <span class="text-lg sm:text-xl font-bold font-mono text-emerald-400 mt-1">68.4%</span>
+            </div>
+            <div class="bg-slate-800/40 p-4 border border-slate-800 rounded-xl">
+              <span class="block text-slate-400 text-xs font-medium">CO₂削減量</span>
+              <span class="text-lg sm:text-xl font-bold font-mono text-teal-400 mt-1">45.2 kg</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="text-center text-xs text-slate-500 border-t border-slate-900 pt-6 mt-8">
+        &copy; 2026 Electricity Simulator. Powered by Firebase Hosting, Vite, Tailwind CSS & Chart.js.
+      </footer>
+    </div>
+
+    <!-- Firebase connection script logic (re-adapted from old public/index.html) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const loadEl = document.querySelector("#load");
+        try {
+          let app = firebase.app();
+          let features = [
+            "auth",
+            "database",
+            "firestore",
+            "functions",
+            "messaging",
+            "storage",
+            "analytics",
+            "remoteConfig",
+            "performance",
+          ].filter((feature) => typeof app[feature] === "function");
+          loadEl.textContent = `Firebase SDK Active (${features.length} features)`;
+        } catch (e) {
+          console.error(e);
+          loadEl.textContent = "Offline / SDK not loaded";
+          loadEl.classList.remove("text-slate-300");
+          loadEl.classList.add("text-slate-400");
+        }
+      });
+    </script>
+  </body>
+</html>
