@@ -69,40 +69,99 @@
             </svg>
             シミュレーター設定
           </h2>
-          <div class="space-y-6">
-            <!-- Parameter 1 -->
+          <div class="space-y-4">
+            <!-- Plan Select -->
             <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">基本電力単価 (円/kWh)</label>
-              <div class="flex items-center gap-4">
-                <input type="range" min="15" max="50" value="27" class="w-full accent-teal-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer">
-                <span class="text-sm font-semibold font-mono bg-slate-800 px-2.5 py-1 rounded text-teal-400 min-w-[50px] text-center">27</span>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">電力会社・プラン</label>
+              <select id="plan-select" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500">
+                <option value="tepco-juryo">東京電力 - 従量電灯B</option>
+                <option value="tepco-smart">東京電力 - スマートライフ</option>
+              </select>
+            </div>
+            
+            <!-- Capacity Select -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">契約容量</label>
+              <select id="capacity-select" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500">
+                <option value="40">40 A</option>
+                <option value="50" selected>50 A</option>
+                <option value="60">60 A</option>
+                <option value="6k">6 kVA</option>
+                <option value="10k">10 kVA</option>
+              </select>
+            </div>
+
+            <!-- Purchased Electricity -->
+            <div>
+              <div class="flex justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">月間購入電力量</label>
+                <span class="text-xs text-teal-400 font-mono"><input type="number" id="purchase-input" class="w-16 bg-transparent text-right focus:outline-none" value="400"> kWh</span>
+              </div>
+              <input type="range" id="purchase-slider" min="100" max="1000" value="400" step="10" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+            </div>
+
+            <!-- Solar Generation -->
+            <div>
+              <div class="flex justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">太陽光発電容量</label>
+                <span class="text-xs text-teal-400 font-mono"><input type="number" id="solar-input" class="w-12 bg-transparent text-right focus:outline-none" value="4.5" step="0.1"> kW</span>
+              </div>
+              <input type="range" id="solar-slider" min="0" max="10" value="4.5" step="0.1" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+            </div>
+
+            <!-- Battery Capacity -->
+            <div>
+              <div class="flex justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">蓄電池容量</label>
+                <span class="text-xs text-teal-400 font-mono"><input type="number" id="battery-input" class="w-12 bg-transparent text-right focus:outline-none" value="7.0" step="0.1"> kWh</span>
+              </div>
+              <input type="range" id="battery-slider" min="0" max="15" value="7.0" step="0.1" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+            </div>
+
+            <!-- Grid for small parameters -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">蓄電池 SOC</label>
+                <div class="relative">
+                  <input type="number" id="soc-input" value="90" min="0" max="100" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-6 text-right font-mono">
+                  <span class="absolute right-2 top-1.5 text-xs text-slate-400">%</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">売電単価</label>
+                <div class="relative">
+                  <input type="number" id="export-rate-input" value="16.0" min="0" max="50" step="0.1" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10 text-right font-mono">
+                  <span class="absolute right-1 top-1.5 text-[10px] text-slate-400">円</span>
+                </div>
               </div>
             </div>
-            <!-- Parameter 2 -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">太陽光発電量 (kW)</label>
-              <div class="flex items-center gap-4">
-                <input type="range" min="0" max="10" value="4.5" step="0.5" class="w-full accent-teal-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer">
-                <span class="text-sm font-semibold font-mono bg-slate-800 px-2.5 py-1 rounded text-teal-400 min-w-[50px] text-center">4.5</span>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">燃料調整額</label>
+                <div class="relative">
+                  <input type="number" id="fuel-adj-input" value="3.0" step="0.01" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10 text-right font-mono">
+                  <span class="absolute right-1 top-1.5 text-[10px] text-slate-400">円</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">再エネ課金</label>
+                <div class="relative">
+                  <input type="number" id="renewable-levy-input" value="3.49" step="0.01" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10 text-right font-mono">
+                  <span class="absolute right-1 top-1.5 text-[10px] text-slate-400">円</span>
+                </div>
               </div>
             </div>
-            <!-- Toggle Options -->
-            <div class="border-t border-slate-800 pt-4 space-y-3">
-              <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-sm text-slate-300">深夜割引プラン適用</span>
-                <input type="checkbox" class="sr-only peer">
-                <div class="relative w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-500 peer-checked:after:bg-slate-950"></div>
-              </label>
-              <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-sm text-slate-300">蓄電池システム連携</span>
-                <input type="checkbox" checked class="sr-only peer">
-                <div class="relative w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-500 peer-checked:after:bg-slate-950"></div>
-              </label>
+
+            <!-- Initial Cost -->
+            <div class="border-t border-slate-800 pt-3">
+              <div class="flex justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">初期投資額 (導入コスト)</label>
+                <span class="text-xs text-teal-400 font-mono"><input type="text" id="investment-display" class="w-24 bg-transparent text-right focus:outline-none" value="1,800,000"> 円</span>
+              </div>
+              <input type="range" id="investment-slider" min="0" max="4000000" value="1800000" step="50000" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+              <input type="hidden" id="investment-input" value="1800000">
             </div>
-            <!-- Action Button -->
-            <button class="w-full bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition duration-300 shadow-lg shadow-teal-500/20 active:scale-[0.98]">
-              シミュレーションを実行
-            </button>
           </div>
         </div>
 
@@ -123,19 +182,84 @@
             <canvas id="myChart"></canvas>
           </div>
 
-          <!-- Highlight KPI metrics -->
-          <div class="grid grid-cols-3 gap-4">
-            <div class="bg-slate-800/40 p-4 border border-slate-800 rounded-xl">
-              <span class="block text-slate-400 text-xs font-medium">予測月額電気料金</span>
-              <span class="text-lg sm:text-xl font-bold font-mono text-white mt-1">¥12,450</span>
+          <!-- Comparative Grid for Patterns -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            <!-- Pattern 0: Baseline -->
+            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-slate-400">現状 (導入なし)</span>
+                <div class="mt-2">
+                  <span class="block text-[10px] text-slate-500">月額電気料金</span>
+                  <span id="p0-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
+                </div>
+                <div class="mt-1">
+                  <span class="block text-[10px] text-slate-500">年間電気料金</span>
+                  <span id="p0-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 border-t border-slate-800/80 text-[10px] text-slate-500">
+                削減額: 基準値
+              </div>
             </div>
-            <div class="bg-slate-800/40 p-4 border border-slate-800 rounded-xl">
-              <span class="block text-slate-400 text-xs font-medium">自家消費率</span>
-              <span class="text-lg sm:text-xl font-bold font-mono text-emerald-400 mt-1">68.4%</span>
+
+            <!-- Pattern A: Solar Only -->
+            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-teal-400">パターンA (太陽光のみ)</span>
+                <div class="mt-2">
+                  <span class="block text-[10px] text-slate-500">月額料金 / 削減額</span>
+                  <span id="pA-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
+                  <span id="pA-monthly-savings" class="block text-[10px] font-semibold text-emerald-400 font-mono">(-¥0)</span>
+                </div>
+                <div class="mt-1">
+                  <span class="block text-[10px] text-slate-500">年間料金</span>
+                  <span id="pA-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 border-t border-slate-800/80 flex justify-between items-center text-xs">
+                <span class="text-[10px] text-slate-500">回収年数</span>
+                <span id="pA-payback" class="font-bold text-teal-400 font-mono">--</span>
+              </div>
             </div>
-            <div class="bg-slate-800/40 p-4 border border-slate-800 rounded-xl">
-              <span class="block text-slate-400 text-xs font-medium">CO₂削減量</span>
-              <span class="text-lg sm:text-xl font-bold font-mono text-teal-400 mt-1">45.2 kg</span>
+
+            <!-- Pattern B: Existing Solar + Battery -->
+            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-purple-400">パターンB (既存太陽光+蓄電池)</span>
+                <div class="mt-2">
+                  <span class="block text-[10px] text-slate-500">月額料金 / 削減額</span>
+                  <span id="pB-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
+                  <span id="pB-monthly-savings" class="block text-[10px] font-semibold text-emerald-400 font-mono">(-¥0)</span>
+                </div>
+                <div class="mt-1">
+                  <span class="block text-[10px] text-slate-500">年間料金</span>
+                  <span id="pB-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 border-t border-slate-800/80 flex justify-between items-center text-xs">
+                <span class="text-[10px] text-slate-500">回収年数</span>
+                <span id="pB-payback" class="font-bold text-purple-400 font-mono">--</span>
+              </div>
+            </div>
+
+            <!-- Pattern C: Solar + Battery Both -->
+            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-amber-400">パターンC (同時導入)</span>
+                <div class="mt-2">
+                  <span class="block text-[10px] text-slate-500">月額料金 / 削減額</span>
+                  <span id="pC-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
+                  <span id="pC-monthly-savings" class="block text-[10px] font-semibold text-emerald-400 font-mono">(-¥0)</span>
+                </div>
+                <div class="mt-1">
+                  <span class="block text-[10px] text-slate-500">年間料金</span>
+                  <span id="pC-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 border-t border-slate-800/80 flex justify-between items-center text-xs">
+                <span class="text-[10px] text-slate-500">回収年数</span>
+                <span id="pC-payback" class="font-bold text-amber-400 font-mono">--</span>
+              </div>
             </div>
           </div>
         </div>
