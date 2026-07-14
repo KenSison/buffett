@@ -1,0 +1,995 @@
+{
+  "tepco": {
+    "name": "東京電力",
+    "plans": {
+      "tepco-juryo": {
+        "name": "従量電灯B",
+        "type": "tiered",
+        "basicFees": {
+          "10": 311.75,
+          "15": 467.63,
+          "20": 623.5,
+          "30": 935.25,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.6
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.69
+          }
+        ]
+      },
+      "tepco-standard-s": {
+        "name": "スタンダードS",
+        "type": "tiered",
+        "basicFees": {
+          "10": 295.24,
+          "15": 442.86,
+          "20": 590.48,
+          "30": 885.72,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.6
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.69
+          }
+        ]
+      },
+      "tepco-smart": {
+        "name": "スマートライフ",
+        "type": "time-of-use",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1200,
+          "50": 1200,
+          "60": 1200,
+          "6k": 0,
+          "10k": 0
+        },
+        "dayRate": 28.06,
+        "nightRate": null
+      }
+    }
+  },
+  "octopus": {
+    "name": "オクトパスエナジー",
+    "plans": {
+      "octopus-green": {
+        "name": "グリーンオクトパス",
+        "type": "tiered",
+        "basicFees": {
+          "10": 295,
+          "15": 442.5,
+          "20": 590,
+          "30": 885,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 29.5
+          },
+          {
+            "limit": 300,
+            "rate": 35.8
+          },
+          {
+            "limit": "Infinity",
+            "rate": 39.9
+          }
+        ]
+      }
+    }
+  },
+  "terasel": {
+    "name": "TERASELでんき",
+    "plans": {
+      "terasel-a": {
+        "name": "TERASEL A",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1120,
+          "50": 1400,
+          "60": 1680,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 29.8
+          },
+          {
+            "limit": 300,
+            "rate": 36
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.1
+          }
+        ]
+      }
+    }
+  },
+  "cd-energy": {
+    "name": "CDエナジー",
+    "plans": {
+      "cd-basic-denki": {
+        "name": "ベーシックでんき",
+        "type": "tiered",
+        "basicFees": {
+          "10": 276.9,
+          "15": 415.35,
+          "20": 553.8,
+          "30": 830.7,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "tokyo-gas": {
+    "name": "東京ガスの電気",
+    "plans": {
+      "tokyo-gas-basic": {
+        "name": "基本プラン",
+        "type": "tiered",
+        "basicFees": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "30": 935.22,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "eneos": {
+    "name": "ENEOSでんき",
+    "plans": {
+      "eneos-v": {
+        "name": "Vプラン",
+        "type": "tiered",
+        "basicFees": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "30": 885.72,
+          "40": 180.96,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "idemitsu": {
+    "name": "idemitsuでんき",
+    "plans": {
+      "idemitsu-s": {
+        "name": "Sプラン",
+        "type": "tiered",
+        "basicFees": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "30": 885.72,
+          "40": 180.96,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "eneone": {
+    "name": "エネワンでんき",
+    "plans": {
+      "eneone-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "mitsuuroko": {
+    "name": "ミツウロコでんき",
+    "plans": {
+      "mitsuuroko-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "ribbon-energy": {
+    "name": "Ribbon Energy",
+    "plans": {
+      "ribbon-energy-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "looop": {
+    "name": "Looopでんき",
+    "plans": {
+      "looop-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "rakuten": {
+    "name": "楽天でんき",
+    "plans": {
+      "rakuten-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "au": {
+    "name": "auでんき",
+    "plans": {
+      "au-denki-m": {
+        "name": "でんきM（東京D）",
+        "type": "tiered",
+        "basicFees": {
+          "10": 311.75,
+          "15": 467.63,
+          "20": 623.5,
+          "30": 935.25,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 0,
+            "rate": 0
+          },
+          {
+            "limit": 0,
+            "rate": 0
+          },
+          {
+            "limit": "Infinity",
+            "rate": 0
+          }
+        ]
+      },
+      "au-denki-l": {
+        "name": "でんきL（東京D）",
+        "type": "tiered",
+        "basicFees": {
+          "10": 311.75,
+          "15": 467.63,
+          "20": 623.5,
+          "30": 935.25,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 0,
+            "rate": 0
+          },
+          {
+            "limit": 0,
+            "rate": 0
+          },
+          {
+            "limit": "Infinity",
+            "rate": 0
+          }
+        ]
+      }
+    }
+  },
+  "cosmo": {
+    "name": "COSMO (コスモでんき)",
+    "plans": {
+      "cosmo-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "htb": {
+    "name": "HTB (HTBエナジー)",
+    "plans": {
+      "htb-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "japan-power": {
+    "name": "Japan電力",
+    "plans": {
+      "japan-power-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "q-enest": {
+    "name": "Q-ENESTでんき",
+    "plans": {
+      "q-enest-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "u-power": {
+    "name": "U-POWER",
+    "plans": {
+      "u-power-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "softbank": {
+    "name": "ソフトバンクでんき",
+    "plans": {
+      "softbank-ouchi": {
+        "name": "おうちでんき",
+        "type": "tiered",
+        "basicFees": {
+          "10": 311.75,
+          "15": 467.63,
+          "20": 623.5,
+          "30": 935.25,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "docomo": {
+    "name": "ドコモでんき",
+    "plans": {
+      "docomo-basic": {
+        "name": "ドコモでんきBasic",
+        "type": "tiered",
+        "basicFees": {
+          "10": 311.75,
+          "15": 467.63,
+          "20": 623.5,
+          "30": 935.25,
+          "40": 1,
+          "50": 1,
+          "60": 1,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "symenergy": {
+    "name": "シン・エナジー",
+    "plans": {
+      "symenergy-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "otegaru": {
+    "name": "おてがるでんき",
+    "plans": {
+      "otegaru-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "jcom": {
+    "name": "J:COM電力",
+    "plans": {
+      "jcom-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "tokyu": {
+    "name": "東急でんき",
+    "plans": {
+      "tokyu-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "nicigas": {
+    "name": "NICIGASでんき",
+    "plans": {
+      "nicigas-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "keiyo-gas": {
+    "name": "京葉ガスの電気",
+    "plans": {
+      "keiyo-gas-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  },
+  "pint": {
+    "name": "PinTでんき",
+    "plans": {
+      "pint-plan": {
+        "name": "標準プラン (想定)",
+        "type": "tiered",
+        "basicFees": {
+          "10": 0,
+          "15": 0,
+          "20": 0,
+          "30": 0,
+          "40": 1140,
+          "50": 1430,
+          "60": 1720,
+          "6k": 0,
+          "10k": 0
+        },
+        "tiers": [
+          {
+            "limit": 120,
+            "rate": 30
+          },
+          {
+            "limit": 300,
+            "rate": 36.5
+          },
+          {
+            "limit": "Infinity",
+            "rate": 40.5
+          }
+        ]
+      }
+    }
+  }
+}

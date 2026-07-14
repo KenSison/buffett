@@ -1,302 +1,429 @@
 <!DOCTYPE html>
 <html lang="ja" class="h-full bg-slate-950 text-slate-100 selection:bg-teal-500 selection:text-slate-900">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>電気代シミュレーター</title>
 
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Firebase Compatibility SDK (resolved dynamically by Firebase Hosting/Emulator) -->
-    <script defer src="/__/firebase/12.15.0/firebase-app-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-performance-compat.js"></script>
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+  <!-- Firebase Compatibility SDK (resolved dynamically by Firebase Hosting/Emulator) -->
+  <script defer src="/__/firebase/12.15.0/firebase-app-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-auth-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-database-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-functions-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-messaging-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-storage-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-analytics-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-remote-config-compat.js"></script>
+  <script defer src="/__/firebase/12.15.0/firebase-performance-compat.js"></script>
+  <script defer src="/__/firebase/init.js?useEmulator=true"></script>
 
-    <!-- Entry module for Vite -->
-    <script type="module" src="/src/main.js"></script>
-  </head>
-  <body class="h-full font-sans antialiased overflow-x-hidden">
-    <!-- Background glow effects -->
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
-    <div class="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+  <!-- Entry module for Vite -->
+  <script type="module" src="/src/main.js"></script>
+</head>
 
-    <div class="min-h-screen flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
-      
-      <!-- Header -->
-      <header class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-teal-500/20">
-            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path>
-            </svg>
-          </div>
-          <div>
+<body class="h-full font-sans antialiased overflow-x-hidden">
+  <!-- Background glow effects -->
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full filter blur-[100px] pointer-events-none">
+  </div>
+  <div
+    class="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full filter blur-[120px] pointer-events-none">
+  </div>
+
+  <div class="min-h-screen flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-teal-500/20">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path>
+          </svg>
+        </div>
+        <div>
           <h1 class="text-2xl font-bold tracking-tight text-white">電気代シミュレーター</h1>
           <p class="text-xs text-slate-400"></p>
-          </div>
         </div>
+      </div>
 
-        <!-- Firebase Connection Status Badge -->
-        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-4 py-2 rounded-full text-xs">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-500"></span>
-          </span>
-          <span id="load" class="text-slate-300 font-medium">Connecting Firebase SDK...</span>
-        </div>
-      </header>
+      <!-- Firebase Connection Status Badge -->
+      <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-4 py-2 rounded-full text-xs">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-500"></span>
+        </span>
+        <span id="load" class="text-slate-300 font-medium">Connecting Firebase SDK...</span>
+      </div>
+    </header>
 
-      <!-- Main Content -->
-      <main class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-8">
-        
-        <!-- Left Panel: Simulator Settings -->
-        <div class="bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl">
-          <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.936 6.936 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            シミュレーター設定
-          </h2>
-          <div class="space-y-4">
-            <!-- Plan Select -->
+    <!-- Main Content -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-8">
+
+      <!-- Left Panel: Simulator Settings -->
+      <div class="bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl">
+        <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.936 6.936 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28z">
+            </path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          シミュレーター設定
+        </h2>
+        <div class="space-y-4">
+          <!-- Plan Type Select (3-Tiered or Time-of-Use) -->
+          <div class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">電力会社・プラン</label>
-              <select id="plan-select" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500">
-                <option value="tepco-juryo">東京電力 - 従量電灯B</option>
-                <option value="tepco-smart">東京電力 - スマートライフ</option>
-              </select>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">料金プラン形式</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="plan-type-tiered"
+                  class="py-1.5 px-3 rounded-lg text-xs font-medium border border-teal-500 bg-teal-500/10 text-teal-400 focus:outline-none transition-all">従量電灯 (3段階)</button>
+                <button type="button" id="plan-type-tou"
+                  class="py-1.5 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-900 text-slate-400 hover:bg-slate-850 hover:text-slate-350 focus:outline-none transition-all">時間帯別電灯</button>
+                <input type="hidden" id="plan-type-input" value="tiered">
+              </div>
             </div>
-            
-            <!-- Capacity Select -->
+
+            <!-- Tiered Plan Inputs (0~120kWh, 121~300kWh, 300kWh~) -->
+            <div id="tiered-inputs-container" class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">従量料金単価 (円/kWh)</label>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <span class="block text-[10px] text-slate-500 mb-0.5">0~120 kWh</span>
+                  <input type="number" id="rate-tier1" value="30.00" step="0.01" min="0"
+                    class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500">
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-500 mb-0.5">121~300 kWh</span>
+                  <input type="number" id="rate-tier2" value="36.60" step="0.01" min="0"
+                    class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500">
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-500 mb-0.5">300 kWh ~</span>
+                  <input type="number" id="rate-tier3" value="40.60" step="0.01" min="0"
+                    class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500">
+                </div>
+              </div>
+            </div>
+
+            <!-- Time-of-Use Plan Inputs (深夜帯, 朝晩帯, 日中帯, 日中帯(夏場)) -->
+            <div id="tou-inputs-container" class="space-y-2 hidden">
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">時間帯別単価・電力量</label>
+              <div class="space-y-3">
+                <!-- 深夜帯 -->
+                <div class="bg-slate-950/30 border border-slate-800/80 rounded-xl p-3 space-y-2">
+                  <span class="block text-xs font-semibold text-teal-400">深夜帯</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">単価</span>
+                      <div class="relative">
+                        <input type="number" id="rate-tou-night" value="15.00" step="0.01" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-6">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">円</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">電力量</span>
+                      <div class="relative">
+                        <input type="number" id="kwh-tou-night" value="100" step="1" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">kWh</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 朝晩帯 -->
+                <div class="bg-slate-950/30 border border-slate-800/80 rounded-xl p-3 space-y-2">
+                  <span class="block text-xs font-semibold text-teal-400">朝晩帯</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">単価</span>
+                      <div class="relative">
+                        <input type="number" id="rate-tou-morning-evening" value="28.00" step="0.01" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-6">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">円</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">電力量</span>
+                      <div class="relative">
+                        <input type="number" id="kwh-tou-morning-evening" value="150" step="1" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">kWh</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 日中帯 -->
+                <div class="bg-slate-950/30 border border-slate-800/80 rounded-xl p-3 space-y-2">
+                  <span class="block text-xs font-semibold text-teal-400">日中帯</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">単価</span>
+                      <div class="relative">
+                        <input type="number" id="rate-tou-day" value="35.00" step="0.01" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-6">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">円</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">電力量</span>
+                      <div class="relative">
+                        <input type="number" id="kwh-tou-day" value="150" step="1" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">kWh</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 日中帯 (夏場) -->
+                <div class="bg-slate-950/30 border border-slate-800/80 rounded-xl p-3 space-y-2">
+                  <span class="block text-xs font-semibold text-teal-400">日中帯 (夏場)</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">単価</span>
+                      <div class="relative">
+                        <input type="number" id="rate-tou-day-summer" value="38.00" step="0.01" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-6">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">円</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] text-slate-500 mb-0.5">電力量</span>
+                      <div class="relative">
+                        <input type="number" id="kwh-tou-day-summer" value="150" step="1" min="0"
+                          class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10">
+                        <span class="absolute right-1.5 top-1.5 text-[10px] text-slate-400">kWh</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capacity Select & Basic Fee Custom Input -->
+          <div class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">契約容量</label>
-              <select id="capacity-select" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500">
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">契約アンペア数</label>
+              <select id="capacity-select"
+                class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500">
+                <option value="10">10 A</option>
+                <option value="15">15 A</option>
+                <option value="20">20 A</option>
+                <option value="30">30 A</option>
                 <option value="40">40 A</option>
                 <option value="50" selected>50 A</option>
                 <option value="60">60 A</option>
-                <option value="6k">6 kVA</option>
-                <option value="10k">10 kVA</option>
               </select>
             </div>
 
-            <!-- Purchased Electricity -->
             <div>
               <div class="flex justify-between mb-1">
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">月間購入電力量</label>
-                <span class="text-xs text-teal-400 font-mono"><input type="number" id="purchase-input" class="w-16 bg-transparent text-right focus:outline-none" value="400"> kWh</span>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">契約容量の基本料金</label>
+                <span class="text-xs text-teal-400 font-mono"><input type="number" id="basic-fee-input"
+                    class="w-20 bg-transparent text-right focus:outline-none" value="1500"> 円</span>
               </div>
-              <input type="range" id="purchase-slider" min="100" max="1000" value="400" step="10" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+              <input type="range" id="basic-fee-slider" min="0" max="10000" value="1500" step="50"
+                class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
             </div>
+          </div>
 
-            <!-- Solar Generation -->
-            <div>
-              <div class="flex justify-between mb-1">
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">太陽光発電容量</label>
-                <span class="text-xs text-teal-400 font-mono"><input type="number" id="solar-input" class="w-12 bg-transparent text-right focus:outline-none" value="4.5" step="0.1"> kW</span>
-              </div>
-              <input type="range" id="solar-slider" min="0" max="10" value="4.5" step="0.1" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+          <!-- Purchased Electricity -->
+          <div id="purchase-input-container">
+            <div class="flex justify-between mb-1">
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">月間購入電力量</label>
+              <span class="text-xs text-teal-400 font-mono"><input type="number" id="purchase-input"
+                  class="w-16 bg-transparent text-right focus:outline-none" value="400"> kWh</span>
             </div>
+            <input type="range" id="purchase-slider" min="100" max="1000" value="400" step="10"
+              class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+          </div>
 
-            <!-- Battery Capacity -->
-            <div>
-              <div class="flex justify-between mb-1">
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">蓄電池容量</label>
-                <span class="text-xs text-teal-400 font-mono"><input type="number" id="battery-input" class="w-12 bg-transparent text-right focus:outline-none" value="7.0" step="0.1"> kWh</span>
-              </div>
-              <input type="range" id="battery-slider" min="0" max="15" value="7.0" step="0.1" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
-            </div>
-
-            <!-- Grid for small parameters -->
-            <div class="grid grid-cols-2 gap-3 pt-2">
+          <!-- Adjustments (Fuel cost adjustment & Renewable energy levy) -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">蓄電池 SOC</label>
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">燃料調整額</label>
                 <div class="relative">
-                  <input type="number" id="soc-input" value="90" min="0" max="100" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-6 text-right font-mono">
-                  <span class="absolute right-2 top-1.5 text-xs text-slate-400">%</span>
+                  <input type="number" id="fuel-adj-input" value="-1000" step="1" required
+                    class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-7">
+                  <span class="absolute right-1.5 top-1.5 text-[9px] text-slate-400">円</span>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">売電単価</label>
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">再エネ調整額</label>
                 <div class="relative">
-                  <input type="number" id="export-rate-input" value="16.0" min="0" max="50" step="0.1" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10 text-right font-mono">
-                  <span class="absolute right-1 top-1.5 text-[10px] text-slate-400">円</span>
+                  <input type="number" id="renewable-levy-input" value="1400" step="1" min="0" required
+                    class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 text-xs text-right font-mono focus:outline-none focus:ring-1 focus:ring-teal-500 pr-7">
+                  <span class="absolute right-1.5 top-1.5 text-[9px] text-slate-400">円</span>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">燃料調整額</label>
-                <div class="relative">
-                  <input type="number" id="fuel-adj-input" value="3.0" step="0.01" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10 text-right font-mono">
-                  <span class="absolute right-1 top-1.5 text-[10px] text-slate-400">円</span>
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">再エネ課金</label>
-                <div class="relative">
-                  <input type="number" id="renewable-levy-input" value="3.49" step="0.01" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 pr-10 text-right font-mono">
-                  <span class="absolute right-1 top-1.5 text-[10px] text-slate-400">円</span>
-                </div>
-              </div>
+          <!-- Comparative Patterns Section -->
+          <div class="border-t border-slate-800 pt-4 mt-2 space-y-4">
+            <div class="flex justify-between items-center">
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">比較パターン設定</label>
+              <button type="button" id="btn-add-pattern"
+                class="py-1 px-3 rounded-lg text-xs font-semibold bg-teal-500 text-slate-950 hover:bg-teal-400 transition-all flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+                </svg>
+                パターンを追加 (+)
+              </button>
             </div>
+            <div id="patterns-container" class="space-y-4">
+              <!-- Dynamic pattern cards will be inserted here -->
+            </div>
+          </div>
+        </div>
+      </div>
 
-            <!-- Initial Cost -->
-            <div class="border-t border-slate-800 pt-3">
-              <div class="flex justify-between mb-1">
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">初期投資額 (導入コスト)</label>
-                <span class="text-xs text-teal-400 font-mono"><input type="text" id="investment-display" class="w-24 bg-transparent text-right focus:outline-none" value="1,800,000"> 円</span>
-              </div>
-              <input type="range" id="investment-slider" min="0" max="4000000" value="1800000" step="50000" class="w-full accent-teal-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer">
-              <input type="hidden" id="investment-input" value="1800000">
+      <!-- Right Panel: Visualization & Charts (Takes 2 cols on lg screens) -->
+      <div
+        class="lg:col-span-2 bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z">
+              </path>
+            </svg>
+            電力使用量グラフ
+          </h2>
+          <span
+            class="text-xs font-semibold px-2.5 py-1 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-full">リアルタイムデータ</span>
+        </div>
+
+        <!-- Graph Toggles Area -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/40 border border-slate-850 rounded-xl p-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400 font-medium">表示形式:</span>
+            <div class="inline-flex rounded-lg p-0.5 bg-slate-950 border border-slate-800">
+              <button type="button" id="btn-chart-bar"
+                class="py-1 px-2.5 rounded-md font-medium bg-teal-500/15 text-teal-400 transition-all focus:outline-none">棒グラフ</button>
+              <button type="button" id="btn-chart-line"
+                class="py-1 px-2.5 rounded-md font-medium text-slate-400 hover:text-slate-200 transition-all focus:outline-none">折れ線</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400 font-medium">時間軸:</span>
+            <div class="inline-flex rounded-lg p-0.5 bg-slate-950 border border-slate-800">
+              <button type="button" id="btn-period-year"
+                class="py-1 px-2.5 rounded-md font-medium bg-teal-500/15 text-teal-400 transition-all focus:outline-none">年</button>
+              <button type="button" id="btn-period-month"
+                class="py-1 px-2.5 rounded-md font-medium text-slate-400 hover:text-slate-200 transition-all focus:outline-none">月</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400 font-medium">表示指標:</span>
+            <div class="inline-flex rounded-lg p-0.5 bg-slate-950 border border-slate-800">
+              <button type="button" id="btn-metric-cost"
+                class="py-1 px-2.5 rounded-md font-medium bg-teal-500/15 text-teal-400 transition-all focus:outline-none">電気代
+                (円)</button>
+              <button type="button" id="btn-metric-kwh"
+                class="py-1 px-2.5 rounded-md font-medium text-slate-400 hover:text-slate-200 transition-all focus:outline-none">使用量
+                (kWh)</button>
+            </div>
+          </div>
+
+          <!-- Year Period Pager (Visible only when '長期40年' is selected) -->
+          <div id="year-pager-container" class="flex items-center gap-2">
+            <span class="text-slate-400 font-medium">表示範囲:</span>
+            <div class="inline-flex rounded-lg p-0.5 bg-slate-950 border border-slate-800">
+              <button type="button" id="btn-pager-1"
+                class="py-1 px-2.5 rounded-md font-medium bg-teal-500/15 text-teal-400 transition-all focus:outline-none">1〜10年目</button>
+              <button type="button" id="btn-pager-2"
+                class="py-1 px-2.5 rounded-md font-medium text-slate-400 hover:text-slate-200 transition-all focus:outline-none">11〜20年目</button>
+              <button type="button" id="btn-pager-3"
+                class="py-1 px-2.5 rounded-md font-medium text-slate-400 hover:text-slate-200 transition-all focus:outline-none">21〜30年目</button>
+              <button type="button" id="btn-pager-4"
+                class="py-1 px-2.5 rounded-md font-medium text-slate-400 hover:text-slate-200 transition-all focus:outline-none">31〜40年目</button>
             </div>
           </div>
         </div>
 
-        <!-- Right Panel: Visualization & Charts (Takes 2 cols on lg screens) -->
-        <div class="lg:col-span-2 bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-              <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
-              </svg>
-              電力使用量グラフ
-            </h2>
-            <span class="text-xs font-semibold px-2.5 py-1 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-full">リアルタイムデータ</span>
-          </div>
-
-          <!-- Chart Area -->
-          <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 min-h-[300px] flex items-center justify-center">
-            <canvas id="myChart"></canvas>
-          </div>
-
-          <!-- Comparative Grid for Patterns -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-            <!-- Pattern 0: Baseline -->
-            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-bold text-slate-400">現状 (導入なし)</span>
-                <div class="mt-2">
-                  <span class="block text-[10px] text-slate-500">月額電気料金</span>
-                  <span id="p0-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
-                </div>
-                <div class="mt-1">
-                  <span class="block text-[10px] text-slate-500">年間電気料金</span>
-                  <span id="p0-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
-                </div>
-              </div>
-              <div class="mt-4 pt-2 border-t border-slate-800/80 text-[10px] text-slate-500">
-                削減額: 基準値
-              </div>
-            </div>
-
-            <!-- Pattern A: Solar Only -->
-            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-bold text-teal-400">パターンA (太陽光のみ)</span>
-                <div class="mt-2">
-                  <span class="block text-[10px] text-slate-500">月額料金 / 削減額</span>
-                  <span id="pA-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
-                  <span id="pA-monthly-savings" class="block text-[10px] font-semibold text-emerald-400 font-mono">(-¥0)</span>
-                </div>
-                <div class="mt-1">
-                  <span class="block text-[10px] text-slate-500">年間料金</span>
-                  <span id="pA-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
-                </div>
-              </div>
-              <div class="mt-4 pt-2 border-t border-slate-800/80 flex justify-between items-center text-xs">
-                <span class="text-[10px] text-slate-500">回収年数</span>
-                <span id="pA-payback" class="font-bold text-teal-400 font-mono">--</span>
-              </div>
-            </div>
-
-            <!-- Pattern B: Existing Solar + Battery -->
-            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-bold text-purple-400">パターンB (既存太陽光+蓄電池)</span>
-                <div class="mt-2">
-                  <span class="block text-[10px] text-slate-500">月額料金 / 削減額</span>
-                  <span id="pB-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
-                  <span id="pB-monthly-savings" class="block text-[10px] font-semibold text-emerald-400 font-mono">(-¥0)</span>
-                </div>
-                <div class="mt-1">
-                  <span class="block text-[10px] text-slate-500">年間料金</span>
-                  <span id="pB-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
-                </div>
-              </div>
-              <div class="mt-4 pt-2 border-t border-slate-800/80 flex justify-between items-center text-xs">
-                <span class="text-[10px] text-slate-500">回収年数</span>
-                <span id="pB-payback" class="font-bold text-purple-400 font-mono">--</span>
-              </div>
-            </div>
-
-            <!-- Pattern C: Solar + Battery Both -->
-            <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-bold text-amber-400">パターンC (同時導入)</span>
-                <div class="mt-2">
-                  <span class="block text-[10px] text-slate-500">月額料金 / 削減額</span>
-                  <span id="pC-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
-                  <span id="pC-monthly-savings" class="block text-[10px] font-semibold text-emerald-400 font-mono">(-¥0)</span>
-                </div>
-                <div class="mt-1">
-                  <span class="block text-[10px] text-slate-500">年間料金</span>
-                  <span id="pC-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
-                </div>
-              </div>
-              <div class="mt-4 pt-2 border-t border-slate-800/80 flex justify-between items-center text-xs">
-                <span class="text-[10px] text-slate-500">回収年数</span>
-                <span id="pC-payback" class="font-bold text-amber-400 font-mono">--</span>
-              </div>
-            </div>
-          </div>
+        <!-- Chart Area -->
+        <div
+          class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 min-h-[300px] flex items-center justify-center">
+          <canvas id="myChart"></canvas>
         </div>
-      </main>
 
-      <!-- Footer -->
+        <!-- Comparative Grid for Patterns -->
+        <div id="patterns-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <!-- Pattern 0: Baseline -->
+          <div class="bg-slate-850/40 p-4 border border-slate-800 rounded-xl flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-slate-400">現状 (導入なし)</span>
+              <div class="mt-2">
+                <span class="block text-[10px] text-slate-500">月額電気料金</span>
+                <span id="p0-monthly-bill" class="text-lg font-bold font-mono text-white">¥0</span>
+              </div>
+              <div class="mt-1">
+                <span class="block text-[10px] text-slate-500">年間電気料金</span>
+                <span id="p0-yearly-bill" class="text-sm font-semibold font-mono text-slate-300">¥0</span>
+              </div>
+            </div>
+            <div class="mt-4 pt-2 border-t border-slate-800/80 text-[10px] text-slate-500">
+              削減額: 基準値
+            </div>
+          </div>
+          <!-- Dynamic pattern cards will be appended here -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
     <!-- TODO: 会社名にする。-->
-      <footer class="text-center text-xs text-slate-500 border-t border-slate-900 pt-6 mt-8">
+    <footer class="text-center text-xs text-slate-500 border-t border-slate-900 pt-6 mt-8">
       &copy;
-      </footer>
-    </div>
+    </footer>
+  </div>
 
-    <!-- Firebase connection script logic (re-adapted from old public/index.html) -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const loadEl = document.querySelector("#load");
-        try {
-          let app = firebase.app();
-          let features = [
-            "auth",
-            "database",
-            "firestore",
-            "functions",
-            "messaging",
-            "storage",
-            "analytics",
-            "remoteConfig",
-            "performance",
-          ].filter((feature) => typeof app[feature] === "function");
-          loadEl.textContent = `Firebase SDK Active (${features.length} features)`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = "Offline / SDK not loaded";
-          loadEl.classList.remove("text-slate-300");
-          loadEl.classList.add("text-slate-400");
-        }
-      });
-    </script>
-  </body>
+  <!-- Firebase connection script logic (re-adapted from old public/index.html) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const loadEl = document.querySelector("#load");
+      if (!loadEl) return;
+      try {
+        let app = firebase.app();
+        let features = [
+          "auth",
+          "database",
+          "firestore",
+          "functions",
+          "messaging",
+          "storage",
+          "analytics",
+          "remoteConfig",
+          "performance",
+        ].filter((feature) => typeof app[feature] === "function");
+        loadEl.textContent = `Firebase SDK Active (${features.length} features)`;
+      } catch (e) {
+        console.error(e);
+        loadEl.textContent = "Offline / SDK not loaded";
+        loadEl.classList.remove("text-slate-300");
+        loadEl.classList.add("text-slate-400");
+      }
+    });
+  </script>
+</body>
+
 </html>
